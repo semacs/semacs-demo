@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Codec Comparison</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 20px; 
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 { 
+            color: #333; 
+            text-align: center;
+            border-bottom: 3px solid #bfc0bf;
+            padding-bottom: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            padding: 15px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color: #035378;
+            color: white;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        .model-name {
+            background-color: #e8f5e9;
+            font-weight: bold;
+            text-align: left;
+            padding-left: 20px;
+        }
+        audio {
+            width: 100%;
+            max-width: 250px;
+        }
+        .sample-info {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        .link-bar img {
+            width: 17px;
+            height: 17px;
+            margin-right: 6px;
+            vertical-align: middle;
+            
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>SEMACS: Semantic–Acoustic Speech Coding for Ultra-Low Token Rates</h1>
+        <div class="link-bar" style="display:flex; justify-content:center; margin-top:10px;">
+            <a href="https://github.com/semacs/semacs-code" target="_blank" 
+            style="display:flex; align-items:center; text-decoration:none; color:#333;">
+                <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg" 
+                    >
+                GitHub
+            </a>
+        </div>
+        <h2 style="text-align: center;">Codec Reconstruction Samples </h2>
+        <p style="text-align: center; color: #666;">
+
+            Comparing audio quality across different neural audio codecs<br>
+        </p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 200px;">Model</th>
+                    <th>
+                        Sample 1
+                    </th>
+                    <th>
+                        Sample 2
+                    </th>
+                    <th>
+                        Sample 3
+                        
+                    </th>
+                    <th>
+                        Sample 4
+                        
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Ground Truth -->
+                <tr>
+                    <td class="model-name">Ground Truth</td>
+                    <td><audio controls src="sample_1_speaker_7975/ground_truth.wav"></audio></td>
+                    <td><audio controls src="sample_2_speaker_5484/ground_truth.wav"></audio></td>
+                    <td><audio controls src="sample_3_speaker_4350/ground_truth.wav"></audio></td>
+                    <td><audio controls src="sample_4_speaker_8461/ground_truth.wav"></audio></td>
+                </tr>
+                
+                <!-- Semacs -->
+                <tr>
+                    <td class="model-name">Semacs (Ours)<br>(12.5tps-0.2kbps)</td>
+                    <td><audio controls src="sample_1_speaker_7975/semacs.wav"></audio></td>
+                    <td><audio controls src="sample_2_speaker_5484/semacs.wav"></audio></td>
+                    <td><audio controls src="sample_3_speaker_4350/semacs.wav"></audio></td>
+                    <td><audio controls src="sample_4_speaker_8461/semacs.wav"></audio></td>
+                </tr>
+                
+                <!-- Tadicodec -->
+                <tr>
+                    <td class="model-name">Tadicodec <br>(6.25tps-0.081kbps)</td>
+                    <td><audio controls src="sample_1_speaker_7975/tadicodec.wav"></audio></td>
+                    <td><audio controls src="sample_2_speaker_5484/tadicodec.wav"></audio></td>
+                    <td><audio controls src="sample_3_speaker_4350/tadicodec.wav"></audio></td>
+                    <td><audio controls src="sample_4_speaker_8461/tadicodec.wav"></audio></td>
+                </tr>
+                
+                <!-- Focalcodec -->
+                <tr>
+                    <td class="model-name">Focalcodec<br>(12.5tps-0.162kbps)</td>
+                    <td><audio controls src="sample_1_speaker_7975/focalcodec.wav"></audio></td>
+                    <td><audio controls src="sample_2_speaker_5484/focalcodec.wav"></audio></td>
+                    <td><audio controls src="sample_3_speaker_4350/focalcodec.wav"></audio></td>
+                    <td><audio controls src="sample_4_speaker_8461/focalcodec.wav"></audio></td>
+                </tr>
+                
+                <!-- Mimi 2Q -->
+                <tr>
+                    <td class="model-name">Mimi <br>(25tps-0.412kbps)</td>
+                    <td><audio controls src="sample_1_speaker_7975/mimi_2q.wav"></audio></td>
+                    <td><audio controls src="sample_2_speaker_5484/mimi_2q.wav"></audio></td>
+                    <td><audio controls src="sample_3_speaker_4350/mimi_2q.wav"></audio></td>
+                    <td><audio controls src="sample_4_speaker_8461/mimi_2q.wav"></audio></td>
+                </tr>
+                
+                <!-- Wav Tokenizer -->
+                <tr>
+                    <td class="model-name">Wav Tokenizer <br>(40tps-0.48kbps)</td>
+                    <td><audio controls src="sample_1_speaker_7975/wav_tokenizer.wav"></audio></td>
+                    <td><audio controls src="sample_2_speaker_5484/wav_tokenizer.wav"></audio></td>
+                    <td><audio controls src="sample_3_speaker_4350/wav_tokenizer.wav"></audio></td>
+                    <td><audio controls src="sample_4_speaker_8461/wav_tokenizer.wav"></audio></td>
+                </tr>
+                
+                <!-- Xcodec2 -->
+                <tr>
+                    <td class="model-name">Xcodec2 <br>(50tps-0.8kbps)</td>
+                    <td><audio controls src="sample_1_speaker_7975/xcodec2.wav"></audio></td>
+                    <td><audio controls src="sample_2_speaker_5484/xcodec2.wav"></audio></td>
+                    <td><audio controls src="sample_3_speaker_4350/xcodec2.wav"></audio></td>
+                    <td><audio controls src="sample_4_speaker_8461/xcodec2.wav"></audio></td>
+                </tr>
+                
+                <!-- Bicodec -->
+                <tr>
+                    <td class="model-name">Bicodec<br>(50tps-0.65kbps)</td>
+                    <td><audio controls src="sample_1_speaker_7975/bicodec.wav"></audio></td>
+                    <td><audio controls src="sample_2_speaker_5484/bicodec.wav"></audio></td>
+                    <td><audio controls src="sample_3_speaker_4350/bicodec.wav"></audio></td>
+                    <td><audio controls src="sample_4_speaker_8461/bicodec.wav"></audio></td>
+                </tr>
+                
+                <!-- Xcodec 1Q -->
+                <tr>
+                    <td class="model-name">Xcodec <br>(50tps-0.5kbps)</td>
+                    <td><audio controls src="sample_1_speaker_7975/xcodec_1q.wav"></audio></td>
+                    <td><audio controls src="sample_2_speaker_5484/xcodec_1q.wav"></audio></td>
+                    <td><audio controls src="sample_3_speaker_4350/xcodec_1q.wav"></audio></td>
+                    <td><audio controls src="sample_4_speaker_8461/xcodec_1q.wav"></audio></td>
+                </tr>
+                
+                <!-- Semanticodec -->
+                <tr>
+                    <td class="model-name">Semanticodec<br>(50tps-0.65kbps)</td>
+                    <td><audio controls src="sample_1_speaker_7975/semanticodec.wav"></audio></td>
+                    <td><audio controls src="sample_2_speaker_5484/semanticodec.wav"></audio></td>
+                    <td><audio controls src="sample_3_speaker_4350/semanticodec.wav"></audio></td>
+                    <td><audio controls src="sample_4_speaker_8461/semanticodec.wav"></audio></td>
+                </tr>
+                
+                <!-- Stable Codec -->
+                <tr>
+                    <td class="model-name">Stable Codec <br>(50tps-0.7kbps)</td>
+                    <td><audio controls src="sample_1_speaker_7975/stable_codec.wav"></audio></td>
+                    <td><audio controls src="sample_2_speaker_5484/stable_codec.wav"></audio></td>
+                    <td><audio controls src="sample_3_speaker_4350/stable_codec.wav"></audio></td>
+                    <td><audio controls src="sample_4_speaker_8461/stable_codec.wav"></audio></td>
+                </tr>
+                
+                <!-- Speechtokenizer 1Q -->
+                <tr>
+                    <td class="model-name">Speechtokenizer <br>(50tps-0.5kbps)</td>
+                    <td><audio controls src="sample_1_speaker_7975/speechtokenizer_1q.wav"></audio></td>
+                    <td><audio controls src="sample_2_speaker_5484/speechtokenizer_1q.wav"></audio></td>
+                    <td><audio controls src="sample_3_speaker_4350/speechtokenizer_1q.wav"></audio></td>
+                    <td><audio controls src="sample_4_speaker_8461/speechtokenizer_1q.wav"></audio></td>
+                </tr>
+                
+                <!-- Dualcodec -->
+                <tr>
+                    <td class="model-name">Dualcodec<br>(75tps-0.93kbps)</td>
+                    <td><audio controls src="sample_1_speaker_7975/dualcodec.wav"></audio></td>
+                    <td><audio controls src="sample_2_speaker_5484/dualcodec.wav"></audio></td>
+                    <td><audio controls src="sample_3_speaker_4350/dualcodec.wav"></audio></td>
+                    <td><audio controls src="sample_4_speaker_8461/dualcodec.wav"></audio></td>
+                </tr>
+                
+                <!-- Bigcodec -->
+                <tr>
+                    <td class="model-name">Bigcodec <br>(80tps-0.96hbps)</td>
+                    <td><audio controls src="sample_1_speaker_7975/bigcodec.wav"></audio></td>
+                    <td><audio controls src="sample_2_speaker_5484/bigcodec.wav"></audio></td>
+                    <td><audio controls src="sample_3_speaker_4350/bigcodec.wav"></audio></td>
+                    <td><audio controls src="sample_4_speaker_8461/bigcodec.wav"></audio></td>
+                </tr>
+                
+                <!-- Dac 2Q -->
+                <tr>
+                    <td class="model-name">Dac <br> (100tps-1.0kbps) </td>
+                    <td><audio controls src="sample_1_speaker_7975/dac_2q.wav"></audio></td>
+                    <td><audio controls src="sample_2_speaker_5484/dac_2q.wav"></audio></td>
+                    <td><audio controls src="sample_3_speaker_4350/dac_2q.wav"></audio></td>
+                    <td><audio controls src="sample_4_speaker_8461/dac_2q.wav"></audio></td>
+                </tr>
+                
+                <!-- Encodec 2Q -->
+                <tr>
+                    <td class="model-name" >Encodec<br> (150tps-1.5kbps)</td>
+                    <td><audio controls src="sample_1_speaker_7975/encodec_2q.wav"></audio></td>
+                    <td><audio controls src="sample_2_speaker_5484/encodec_2q.wav"></audio></td>
+                    <td><audio controls src="sample_3_speaker_4350/encodec_2q.wav"></audio></td>
+                    <td><audio controls src="sample_4_speaker_8461/encodec_2q.wav"></audio></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
